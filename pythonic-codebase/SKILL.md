@@ -23,20 +23,27 @@ testable, maintainable Python over pattern collecting or a wholesale rewrite.
    public APIs, runtime or hardware constraints, and current test/lint/type
    checks. Run the most relevant baseline checks when practical. Do not
    introduce syntax or dependencies unsupported by the project.
-4. **Consult references selectively.** When the user asks to use the examples,
-   or when they are directly relevant, inspect the current reference files in
-   [Gabriel-br2/Examples](https://github.com/Gabriel-br2/Examples):
-   - `python/dataclasses_teste.py` for dataclass-based state and safe defaults.
-   - `python/policies_pattern.py` for composing independent policy functions.
-   - `python/state_machine.py` for explicit states, events, and transitions.
-   - `python/context/class.py` for resource lifetime management.
-   - `python/decorators/retry.py` for decorator structure and `functools.wraps`.
-   - `.pre-commit-config.yaml` for formatting, import sorting, upgrade checks,
-     and type-checking examples.
+4. **Consult the complete bundled examples repository selectively.** When the
+   user asks to use the examples, or when they are directly relevant, first
+   discover the full local tree under `examples/`. All Python examples are
+   under `examples/python/`, including its nested directories. Inspect the
+   relevant files across the whole tree rather than relying on a fixed shortlist.
+   The current collection includes examples for ABCs, async, configuration,
+   context managers, dataclasses, decorators, descriptors, dunder methods,
+   dynamic imports and plugins, enums, generators, graphs, iterators, logging,
+   metaclasses, multiprocessing, paths, policy composition, and state machines.
+   The repository's README, `.gitignore`, and `.pre-commit-config.yaml` are
+   bundled there too.
 
-   Treat these as illustrative examples, not authoritative production code.
-   Verify the current file and Python compatibility before reusing an idea.
-   Preserve attribution by linking to the repository; do not copy large blocks.
+   This is a local mirror of all tracked files from
+   [Gabriel-br2/Examples](https://github.com/Gabriel-br2/Examples), excluding
+   Git metadata; it is not a submodule. A scheduled workflow synchronizes the
+   upstream `main` branch daily. Use the local mirror as the first reference;
+   do not clone or fetch upstream just to consult it. Treat examples as
+   illustrative, not authoritative production code. Check each example's
+   Python-version requirements and verify patterns against the target project's
+   constraints before adapting them. Preserve attribution using `EXAMPLES.md`;
+   do not copy examples wholesale.
 5. **Choose patterns only when they solve a concrete problem.**
    - Use dataclasses for data-oriented objects; prefer `default_factory` for
      mutable defaults and validate invariants at a clear boundary.
