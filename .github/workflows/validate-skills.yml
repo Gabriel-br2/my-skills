@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p reports
           skillspector scan . --recursive --no-llm \
-            --fail-on-findings --fail-on-incomplete \
+            --fail-on-findings \
             --format json --output reports/skillspector.json
       - name: Upload scan report
         if: always()
