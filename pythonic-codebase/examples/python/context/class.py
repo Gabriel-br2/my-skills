@@ -56,4 +56,4 @@ if __name__ == "__main__":
     with RobotConnection("192.168.1.116") as robot:
         robot.execute_command("MOVE_TO_HOME")
         robot.execute_command("FORCE_OVERLOAD")
-        robot.execute_command("GRIPPER_CLOSE")
+        robot.execute_command("GRIPPER_CLOSE")  
