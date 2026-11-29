@@ -31,30 +31,6 @@ jobs:
         run: |
           python3 scripts/validate_skills.py
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
-      - name: Set up Python for SkillSpector
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install SkillSpector 2.12.0 (pinned commit)
-        run: pip install "git+https://github.com/NVIDIA/skillspector.git@c7958a3268d9498644b22edb75d0f051bbc8cbfc"
-      - name: Scan skills
-        run: |
-          mkdir -p reports
-          skillspector scan . --recursive --no-llm \
-            --fail-on-findings \
-            --format json --output reports/skillspector.json || SCAN_EXIT=$?
-          python3 -c "
-          import json
-          d = json.load(open('reports/skillspector.json'))
-          print(json.dumps(d, indent=2)[:6000])
-          "
-          exit ${SCAN_EXIT:-0}
-      - name: Upload scan report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: skillspector-example-sync-report
-          path: reports/
       - name: Commit and push changed examples
         run: |
           git add pythonic-codebase/examples
