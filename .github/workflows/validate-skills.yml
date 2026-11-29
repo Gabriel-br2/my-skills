@@ -37,7 +37,7 @@ jobs:
       - name: Scan skills (static, no LLM)
         run: |
           mkdir -p reports
-          skillspector scan . --recursive --max-skills 200 --no-llm \
+          skillspector scan . --recursive --no-llm \
             --fail-on-findings --fail-on-incomplete \
             --format json --output reports/skillspector.json
       - name: Upload scan report
