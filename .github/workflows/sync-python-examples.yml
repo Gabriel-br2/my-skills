@@ -41,8 +41,8 @@ jobs:
         run: |
           mkdir -p reports
           skillspector scan . --recursive --no-llm \
-          --fail-on-findings \
-          --format json --output reports/skillspector.json
+            --fail-on-findings \
+            --format json --output reports/skillspector.json
       - name: Upload scan report
         if: always()
         uses: actions/upload-artifact@v4
