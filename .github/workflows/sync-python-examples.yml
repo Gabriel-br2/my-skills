@@ -42,7 +42,13 @@ jobs:
           mkdir -p reports
           skillspector scan . --recursive --no-llm \
             --fail-on-findings \
-            --format json --output reports/skillspector.json
+            --format json --output reports/skillspector.json || SCAN_EXIT=$?
+          python3 -c "
+          import json
+          d = json.load(open('reports/skillspector.json'))
+          print(json.dumps(d, indent=2)[:6000])
+          "
+          exit ${SCAN_EXIT:-0}
       - name: Upload scan report
         if: always()
         uses: actions/upload-artifact@v4
